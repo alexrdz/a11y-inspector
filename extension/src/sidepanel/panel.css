@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --contrast-text-small: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+  --contrast-text-body: clamp(0.875rem, 0.825rem + 0.2vw, 1rem);
+  --contrast-space: clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem);
+  --panel-space-small: clamp(0.25rem, 0.2rem + 0.25vw, 0.5rem);
+  --panel-space: clamp(0.75rem, 0.65rem + 0.5vw, 1rem);
+  --panel-indent: clamp(0.75rem, 0.65rem + 0.5vw, 1rem);
+}
+
+.audit-tablist {
+  display: flex;
+  gap: var(--panel-space-small);
+  padding-inline: var(--panel-space);
+  padding-block-start: var(--contrast-space);
+  overflow-x: auto;
+}
+
+.audit-tablist [role='tab'] {
+  flex-shrink: 0;
+}
+
+.panel-status,
+.panel-coverage,
+.panel-error,
+.panel-notice,
+.finding-summary {
+  margin: var(--contrast-space) var(--panel-space);
+  font-size: var(--contrast-text-small);
+  line-height: 1.5;
+}
+
+.panel-status:empty {
+  margin: 0;
+}
+
+.panel-coverage {
+  color: #475569;
+}
+
+.panel-error {
+  color: #b91c1c;
+}
+
+.finding-list {
+  display: grid;
+  gap: var(--contrast-space);
+  margin-block: var(--contrast-space);
+  padding-inline: var(--contrast-space);
+  list-style: none;
+}
+
+.finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--panel-space-small);
+  font-size: var(--contrast-text-small);
+  line-height: 1.5;
+  color: #334155;
+}
+
+.finding[data-outcome='violation'] {
+  color: #b91c1c;
+}
+
+.finding__label {
+  font-weight: 700;
+}
+
+.finding__reference {
+  font-weight: 500;
+}
+
+.heading-item[data-level='2'] { padding-inline-start: var(--panel-indent); }
+.heading-item[data-level='3'] { padding-inline-start: calc(2 * var(--panel-indent)); }
+.heading-item[data-level='4'] { padding-inline-start: calc(3 * var(--panel-indent)); }
+.heading-item[data-level='5'] { padding-inline-start: calc(4 * var(--panel-indent)); }
+.heading-item[data-level='6'] { padding-inline-start: calc(5 * var(--panel-indent)); }
+
+:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.contrast-notice {
+  margin-block: var(--contrast-space);
+  font-size: var(--contrast-text-small);
+  line-height: 1.5;
+}
+
+.contrast-summary {
+  font-size: var(--contrast-text-body);
+  line-height: 1.5;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A11y Inspector - Accessibility Side Panel for Developers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="page">
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="layout-page site-header__inner">
+      <div class="brand">
+        <div class="brand__mark">
+          <i data-lucide="search" class="icon icon--sm"></i>
+        </div>
+        <span class="brand__name">A11y Inspector</span>
+      </div>
+      <nav class="site-header__nav">
+        <a href="#features" class="site-header__link">Features</a>
+        <a href="#how-it-works" class="site-header__link">How it works</a>
+        <a href="#developer" class="site-header__link">Developer</a>
+      </nav>
+      <div class="site-header__actions layout-cluster">
+        <a href="#" class="site-header__github">
+          <i data-lucide="github" class="icon icon--md"></i>
+          GitHub
+        </a>
+        <a href="#" class="btn btn--dark btn--sm">
+          Install Extension
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__backdrop" aria-hidden="true"></div>
+    <div class="layout-page hero__inner">
+
+      <!-- Hero Text -->
+      <div class="hero__content">
+        <div class="hero__badge">WCAG 2.1 AA Compliant</div>
+        <h1 class="hero__title">
+          Audit accessibility<br>
+          <span class="hero__title-muted">while you browse.</span>
+        </h1>
+        <p class="hero__lead">
+          A Chrome &amp; Edge side panel extension built for developers and auditors. Get fast, ephemeral, in-page
+          feedback on headings, contrast, and images without leaving your workflow.
+        </p>
+        <div class="hero__actions">
+          <a href="#" class="btn btn--primary btn--lg">
+            <i data-lucide="chrome" class="icon icon--md"></i>
+            Add to Chrome
+          </a>
+          <a href="#features" class="btn btn--outline btn--lg">
+            Explore Features
+          </a>
+        </div>
+        <p class="hero__note">Requires Chrome/Edge 114+ for Side Panel API</p>
+      </div>
+
+      <!-- Hero Mockup (Recreated from Screenshot) -->
+      <div class="hero__visual">
+        <!-- Browser Window Container -->
+        <div class="panel-mockup">
+
+          <!-- Side Panel Header -->
+          <div class="panel-mockup__header">
+            <div class="panel-mockup__brand">
+              <i data-lucide="search" class="icon icon--sm u-text-teal"></i>
+              <span class="panel-mockup__title">A11y Inspector</span>
+            </div>
+            <button class="panel-mockup__refresh" type="button" aria-label="Refresh">
+              <i data-lucide="rotate-cw" class="icon icon--sm"></i>
+            </button>
+          </div>
+
+          <!-- Side Panel Tabs -->
+          <div class="panel-mockup__tabs">
+            <button class="panel-mockup__tab" data-state="active" type="button">
+              <i data-lucide="list-tree" class="icon icon--sm"></i>
+              Headings
+            </button>
+            <button class="panel-mockup__tab" type="button">
+              <i data-lucide="circle-half" class="icon icon--sm"></i>
+              Contrast
+            </button>
+            <button class="panel-mockup__tab" type="button">
+              <i data-lucide="image" class="icon icon--sm"></i>
+              Images
+            </button>
+          </div>
+
+          <!-- Side Panel Content (Scrollable) -->
+          <div class="panel-mockup__body">
+            <!-- Badges -->
+            <div class="panel-mockup__badges layout-cluster">
+              <span class="pill pill--success">27 headings</span>
+              <span class="pill pill--success">0 with issues</span>
+              <span class="pill pill--neutral">1 × h1</span>
+              <span class="pill pill--neutral">4 × h2</span>
+              <span class="pill pill--neutral">22 × h3</span>
+            </div>
+
+            <!-- List Items -->
+            <div class="outline-list layout-stack">
+              <!-- Item 1 -->
+              <div class="outline-item">
+                <span class="outline-item__level">1</span>
+                <span class="outline-item__text">Thoughtful interfaces for a more web.</span>
+              </div>
+
+              <!-- Item 2 (Indented) -->
+              <div class="outline-item" data-level="2">
+                <span class="outline-item__level">2</span>
+                <span class="outline-item__text">Small tools, real utility.</span>
+              </div>
+
+              <!-- Item 3 (Indented further) -->
+              <div class="outline-item" data-level="3">
+                <span class="outline-item__level">3</span>
+                <span class="outline-item__text">MarkdownOnIt</span>
+              </div>
+
+              <div class="outline-item" data-level="3">
+                <span class="outline-item__level">3</span>
+                <span class="outline-item__text">Ghost Tabber</span>
+              </div>
+
+              <div class="outline-item" data-level="3">
+                <span class="outline-item__level">3</span>
+                <span class="outline-item__text">Tab Board</span>
+              </div>
+
+              <div class="outline-item" data-level="3">
+                <span class="outline-item__level">3</span>
+                <span class="outline-item__text">Note Flow</span>
+              </div>
+
+              <div class="outline-item" data-level="3">
+                <span class="outline-item__level">3</span>
+                <span class="outline-item__text">Snippet Panel</span>
+              </div>
+
+              <!-- Item 4 (Back to level 2) -->
+              <div class="outline-item" data-level="2">
+                <span class="outline-item__level">2</span>
+                <span class="outline-item__text">Experiments with ambition. Unbothered by scale.</span>
+              </div>
+
+              <div class="outline-item" data-level="3">
+                <span class="outline-item__level">3</span>
+                <span class="outline-item__text">Musi-k</span>
+              </div>
+
+              <div class="outline-item" data-level="3">
+                <span class="outline-item__level">3</span>
+                <span class="outline-item__text">Common Front</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative elements behind mockup -->
+        <div class="hero__glow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Checks Section -->
+  <section id="features" class="features">
+    <div class="layout-page">
+      <div class="section-header u-text-center">
+        <h2 class="section-header__title">Targeted WCAG 2.1 AA Checks</h2>
+        <p class="section-header__lead">Each check gets its own tab in the side panel. Click any result to instantly
+          scroll to and highlight the element on the page with a teal outline.</p>
+      </div>
+
+      <div class="features__grid layout-grid">
+        <!-- Headings Feature -->
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <i data-lucide="heading" class="icon icon--lg"></i>
+          </div>
+          <h3 class="feature-card__title">Document Structure</h3>
+          <p class="feature-card__desc">Lists every visible heading in document order, indented to show structure with
+            summary badges.</p>
+          <ul class="check-list layout-stack">
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Flags empty headings (WCAG 2.4.6)</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Detects skipped levels (e.g. h2 → h4)</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Warns on multiple h1s (WCAG 1.3.1)</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Finds image-only text headings</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contrast Feature -->
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <i data-lucide="contrast" class="icon icon--lg"></i>
+          </div>
+          <h3 class="feature-card__title">Color Contrast</h3>
+          <p class="feature-card__desc">Scans all visible text and lists elements failing WCAG 2.1 AA, sorted
+            worst-first.</p>
+          <ul class="check-list layout-stack">
+            <li class="check-list__item">
+              <i data-lucide="check-circle-2" class="icon icon--sm check-list__icon" data-tone="success"></i>
+              <span>Calculates 4.5:1 for normal text</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="check-circle-2" class="icon icon--sm check-list__icon" data-tone="success"></i>
+              <span>Adjusts to 3:1 for large text (18pt/14pt bold)</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="info" class="icon icon--sm check-list__icon" data-tone="info"></i>
+              <span>Shows computed foreground/background colors</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="info" class="icon icon--sm check-list__icon" data-tone="info"></i>
+              <span>Displays actual vs required ratio</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Images Feature -->
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <i data-lucide="image-off" class="icon icon--lg"></i>
+          </div>
+          <h3 class="feature-card__title">Image Alt Text</h3>
+          <p class="feature-card__desc">Lists visible `&lt;img&gt;` tags, classifying them as meaningful, decorative, or
+            missing alt.</p>
+          <ul class="check-list layout-stack">
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Missing alt attributes (WCAG 1.1.1)</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Alt text repeating file names</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Generic alt text ("image", "photo")</span>
+            </li>
+            <li class="check-list__item">
+              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
+              <span>Extremely long alt text (&gt;150 chars)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Usage / How it works -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="layout-page how-it-works__inner">
+      <div class="how-it-works__content">
+        <h2 class="how-it-works__title">Ephemeral, fast, and stays out of your way.</h2>
+        <p class="how-it-works__lead">
+          Designed to be a companion tool that sits alongside your work, not over it. Results are generated on the
+          fly—nothing is stored, and no data leaves the page.
+        </p>
+
+        <div class="steps-list layout-stack">
+          <div class="step">
+            <div class="step__number">1</div>
+            <div>
+              <h4 class="step__title">Pin &amp; Open</h4>
+              <p class="step__desc">Pin to toolbar. Click the icon to open the persistent side panel.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__number">2</div>
+            <div>
+              <h4 class="step__title">Scan &amp; Switch</h4>
+              <p class="step__desc">Click a tab to switch checks. Each tab retains its own independent results.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__number">3</div>
+            <div>
+              <h4 class="step__title">Click to Highlight</h4>
+              <p class="step__desc">Click any result card to instantly scroll to and highlight that element on the live
+                page.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__number">4</div>
+            <div>
+              <h4 class="step__title">Refresh on change</h4>
+              <p class="step__desc">Hit the refresh icon in the panel header to re-scan after DOM mutations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-demo">
+        <!-- Stylized Highlight Representation -->
+        <div class="highlight-demo__card">
+          <div class="skeleton skeleton--heading"></div>
+          <div class="skeleton-group layout-stack">
+            <div class="skeleton skeleton--full"></div>
+            <div class="skeleton skeleton--lg"></div>
+          </div>
+
+          <!-- Highlighted Element -->
+          <div class="highlight-demo__target">
+            <div class="highlight-demo__ring" aria-hidden="true"></div>
+            <h3 class="highlight-demo__target-title">Highlighted Target</h3>
+          </div>
+
+          <div class="skeleton-group skeleton-group--trailing layout-stack">
+            <div class="skeleton skeleton--full"></div>
+            <div class="skeleton skeleton--md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture Section -->
+  <section id="developer" class="architecture">
+    <div class="architecture__glow" aria-hidden="true"></div>
+    <div class="layout-page architecture__inner">
+      <div class="architecture__intro">
+        <div class="architecture__pill">
+          <i data-lucide="code-2" class="icon icon--sm"></i>
+          Open Source
+        </div>
+        <h2 class="architecture__title">Deliberately modular architecture.</h2>
+        <p class="architecture__lead">
+          Built with React (Side Panel UI) and native content scripts. Adding a new check (like form labels or ARIA
+          validation) is straightforward thanks to a shared message protocol and clean separation of concerns.
+        </p>
+      </div>
+
+      <div class="architecture__grid layout-grid">
+        <div class="architecture-card">
+          <h3 class="architecture-card__title">
+            <i data-lucide="blocks" class="icon icon--md architecture-card__icon"></i>
+            How to add a check
+          </h3>
+          <ol class="architecture-card__steps layout-stack">
+            <li>Define result types in <code class="inline-code">src/shared/messages.ts</code></li>
+            <li>Create a scanner in <code class="inline-code">src/content/</code> and tag elements with <code
+                class="inline-code">data-a11y-inspector-id</code></li>
+            <li>Create a tab UI component in <code class="inline-code">src/sidepanel/tabs/</code></li>
+            <li>Register the tab in <code class="inline-code">App.tsx</code></li>
+          </ol>
+        </div>
+
+        <div class="code-panel">
+          <pre><code><span class="code-panel__comment">// Project Structure</span>
+public/
+  manifest.json <span class="code-panel__comment">// MV3 manifest</span>
+src/
+  background/   <span class="code-panel__comment">// Service worker</span>
+  content/      <span class="code-panel__comment">// Page scanners &amp; highlighters</span>
+  shared/       <span class="code-panel__comment">// Types &amp; protocols</span>
+  sidepanel/    <span class="code-panel__comment">// React UI shell &amp; tabs</span></code></pre>
+        </div>
+      </div>
+
+      <div class="architecture__actions layout-cluster">
+        <a href="#" class="btn btn--light btn--md">
+          <i data-lucide="github" class="icon icon--md"></i>
+          View Source
+        </a>
+        <a href="#" class="btn btn--dark-outline btn--md">
+          Read Documentation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="layout-page site-footer__inner">
+      <div class="site-footer__brand">
+        <i data-lucide="search" class="icon icon--md u-text-teal"></i>
+        <span class="site-footer__name">A11y Inspector</span>
+      </div>
+      <p class="site-footer__note">
+        A tool for developers. Current limitations apply (see README).
+      </p>
+      <div class="site-footer__links layout-cluster">
+        <a href="#" class="site-footer__link">GitHub</a>
+        <a href="#" class="site-footer__link">Issues</a>
+        <a href="#" class="site-footer__link">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons with specific stroke width
+    lucide.createIcons({
+      attrs: {
+        'stroke-width': 1.5
+      }
+    });
+  </script>
+</body>
+
+</html>
