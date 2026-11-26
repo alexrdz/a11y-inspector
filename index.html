@@ -4,423 +4,1079 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A11y Inspector - Accessibility Side Panel for Developers</title>
+  <title>A11y Inspector — Accessibility Side Panel for Chrome &amp; Edge</title>
+  <meta name="description"
+    content="A Chrome and Edge side panel extension with a locally bundled axe-core WCAG 2.0–2.2 A/AA audit and focused tools for headings, color contrast, images, forms, and ARIA.">
+  <link rel="icon" type="image/png" href="extension/public/icons/icon48.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="page">
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Navigation -->
-  <header class="site-header">
-    <div class="layout-page site-header__inner">
-      <div class="brand">
-        <div class="brand__mark">
-          <i data-lucide="search" class="icon icon--sm"></i>
-        </div>
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="A11y Inspector home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </span>
         <span class="brand__name">A11y Inspector</span>
-      </div>
-      <nav class="site-header__nav">
-        <a href="#features" class="site-header__link">Features</a>
-        <a href="#how-it-works" class="site-header__link">How it works</a>
-        <a href="#developer" class="site-header__link">Developer</a>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#checks" class="site-nav__link">Checks</a>
+        <a href="#methodology" class="site-nav__link">How it works</a>
+        <a href="#privacy" class="site-nav__link">Local first</a>
+        <a href="#install" class="site-nav__link">Install</a>
+        <a href="#architecture" class="site-nav__link">Architecture</a>
       </nav>
-      <div class="site-header__actions layout-cluster">
-        <a href="#" class="site-header__github">
-          <i data-lucide="github" class="icon icon--md"></i>
-          GitHub
-        </a>
-        <a href="#" class="btn btn--dark btn--sm">
-          Install Extension
-        </a>
+
+      <div class="site-header__actions">
+        <a href="#install" class="btn btn--ink btn--sm">Install extension</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero__backdrop" aria-hidden="true"></div>
-    <div class="layout-page hero__inner">
-
-      <!-- Hero Text -->
-      <div class="hero__content">
-        <div class="hero__badge">WCAG 2.1 AA Compliant</div>
-        <h1 class="hero__title">
-          Audit accessibility<br>
-          <span class="hero__title-muted">while you browse.</span>
-        </h1>
-        <p class="hero__lead">
-          A Chrome &amp; Edge side panel extension built for developers and auditors. Get fast, ephemeral, in-page
-          feedback on headings, contrast, and images without leaving your workflow.
-        </p>
-        <div class="hero__actions">
-          <a href="#" class="btn btn--primary btn--lg">
-            <i data-lucide="chrome" class="icon icon--md"></i>
-            Add to Chrome
-          </a>
-          <a href="#features" class="btn btn--outline btn--lg">
-            Explore Features
-          </a>
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__stage">
+        <div class="container hero__intro">
+          <h1 id="hero-heading" class="hero__title">
+            Inspect accessibility<br>
+            right beside the page.
+          </h1>
+          <p class="hero__lead">
+            A Chrome and Edge side panel extension with a locally bundled axe-core WCAG 2.0–2.2 A/AA audit
+            and five focused inspection tools for headings, color contrast, images, forms, and ARIA.
+          </p>
+          <div class="hero__actions">
+            <a href="#install" class="btn btn--ink btn--lg">
+              Install for Chrome &amp; Edge
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="m19 12-7 7-7-7"></path>
+              </svg>
+            </a>
+            <a href="#checks" class="btn btn--surface btn--lg">Explore all six checks</a>
+          </div>
+          <p class="hero__meta">Chrome &amp; Edge 114+ · Runs locally with zero network requests · Nothing stored</p>
         </div>
-        <p class="hero__note">Requires Chrome/Edge 114+ for Side Panel API</p>
-      </div>
 
-      <!-- Hero Mockup (Recreated from Screenshot) -->
-      <div class="hero__visual">
-        <!-- Browser Window Container -->
-        <div class="panel-mockup">
-
-          <!-- Side Panel Header -->
-          <div class="panel-mockup__header">
-            <div class="panel-mockup__brand">
-              <i data-lucide="search" class="icon icon--sm u-text-teal"></i>
-              <span class="panel-mockup__title">A11y Inspector</span>
-            </div>
-            <button class="panel-mockup__refresh" type="button" aria-label="Refresh">
-              <i data-lucide="rotate-cw" class="icon icon--sm"></i>
-            </button>
-          </div>
-
-          <!-- Side Panel Tabs -->
-          <div class="panel-mockup__tabs">
-            <button class="panel-mockup__tab" data-state="active" type="button">
-              <i data-lucide="list-tree" class="icon icon--sm"></i>
-              Headings
-            </button>
-            <button class="panel-mockup__tab" type="button">
-              <i data-lucide="circle-half" class="icon icon--sm"></i>
-              Contrast
-            </button>
-            <button class="panel-mockup__tab" type="button">
-              <i data-lucide="image" class="icon icon--sm"></i>
-              Images
-            </button>
-          </div>
-
-          <!-- Side Panel Content (Scrollable) -->
-          <div class="panel-mockup__body">
-            <!-- Badges -->
-            <div class="panel-mockup__badges layout-cluster">
-              <span class="pill pill--success">27 headings</span>
-              <span class="pill pill--success">0 with issues</span>
-              <span class="pill pill--neutral">1 × h1</span>
-              <span class="pill pill--neutral">4 × h2</span>
-              <span class="pill pill--neutral">22 × h3</span>
+        <!-- Interactive Browser + Side Panel Showcase -->
+        <div class="container hero__showcase">
+          <div class="browser-frame" role="region" aria-label="Interactive preview of A11y Inspector side panel">
+            <div class="browser-chrome">
+              <div class="browser-chrome__lights" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="browser-chrome__address" aria-label="Demo page address">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>staging.northstar.example/report</span>
+              </div>
+              <div class="browser-chrome__tool" aria-hidden="true" title="A11y Inspector side panel open">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M21 21l-4.35-4.35"></path>
+                </svg>
+                <span>Side panel</span>
+              </div>
             </div>
 
-            <!-- List Items -->
-            <div class="outline-list layout-stack">
-              <!-- Item 1 -->
-              <div class="outline-item">
-                <span class="outline-item__level">1</span>
-                <span class="outline-item__text">Thoughtful interfaces for a more web.</span>
+            <div class="browser-viewport">
+              <!-- Left Pane: Sample Document Being Inspected -->
+              <div class="demo-page" id="demo-page">
+                <div class="demo-highlight" id="demo-highlight" aria-hidden="true"></div>
+
+                <article class="demo-doc">
+                  <div class="demo-doc__topbar">
+                    <span class="demo-doc__site">Northstar Studio</span>
+                    <div class="demo-doc__nav" aria-hidden="true">
+                      <span>Overview</span>
+                      <span>Metrics</span>
+                      <span>Settings</span>
+                    </div>
+                  </div>
+
+                  <div class="demo-target" data-demo-target="heading-h1">
+                    <p class="demo-doc__h1">Quarterly Accessibility Review</p>
+                  </div>
+
+                  <div class="demo-target" data-demo-target="contrast-meta">
+                    <p class="demo-doc__muted">Updated November 2026 · Draft prepared for engineering sign-off</p>
+                  </div>
+
+                  <div class="demo-target" data-demo-target="heading-h3-skip">
+                    <p class="demo-doc__h3">Release highlights</p>
+                  </div>
+
+                  <p class="demo-doc__body">
+                    Click any finding in the side panel on the right to see how A11y Inspector scrolls to and
+                    outlines the live element without shifting page layout.
+                  </p>
+
+                  <div class="demo-doc__media-row">
+                    <div class="demo-target demo-figure" data-demo-target="img-missing">
+                      <div class="demo-figure__art" aria-hidden="true">
+                        <span class="bar" style="height: 36%"></span>
+                        <span class="bar" style="height: 62%"></span>
+                        <span class="bar" style="height: 48%"></span>
+                        <span class="bar bar--accent" style="height: 84%"></span>
+                        <span class="bar" style="height: 70%"></span>
+                      </div>
+                      <span class="demo-figure__caption">metrics-q4.png · missing alt attribute</span>
+                    </div>
+
+                    <div class="demo-target demo-figure" data-demo-target="img-generic">
+                      <div class="demo-figure__art demo-figure__art--portrait" aria-hidden="true">
+                        <span class="portrait-head"></span>
+                        <span class="portrait-body"></span>
+                      </div>
+                      <span class="demo-figure__caption">team-photo.jpg · alt="photo"</span>
+                    </div>
+                  </div>
+
+                  <div class="demo-target" data-demo-target="heading-h2-sub">
+                    <p class="demo-doc__h2">Subscribe to audit summaries</p>
+                  </div>
+
+                  <div class="demo-doc__form">
+                    <div class="demo-target demo-doc__field-wrap" data-demo-target="form-email">
+                      <div class="demo-doc__input" aria-hidden="true">you@company.com</div>
+                    </div>
+                    <div class="demo-target" data-demo-target="form-icon-btn">
+                      <div class="demo-doc__icon-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14"></path>
+                          <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="demo-doc__footer-actions">
+                    <div class="demo-target" data-demo-target="aria-broken">
+                      <span class="demo-doc__action-btn">Export CSV</span>
+                    </div>
+                    <div class="demo-target" data-demo-target="aria-redundant">
+                      <span class="demo-doc__action-link">Print summary</span>
+                    </div>
+                  </div>
+                </article>
               </div>
 
-              <!-- Item 2 (Indented) -->
-              <div class="outline-item" data-level="2">
-                <span class="outline-item__level">2</span>
-                <span class="outline-item__text">Small tools, real utility.</span>
-              </div>
+              <!-- Right Pane: Authentic Interactive Side Panel -->
+              <aside class="inspector-panel" aria-label="A11y Inspector interactive panel">
+                <div class="inspector-panel__head">
+                  <div class="inspector-panel__title-row">
+                    <span class="inspector-panel__brand">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                      </svg>
+                      A11y Inspector
+                    </span>
+                    <button type="button" class="inspector-panel__refresh" id="demo-rescan"
+                      aria-label="Re-scan demo page" title="Re-scan page">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                        <path d="M21 3v6h-6"></path>
+                      </svg>
+                    </button>
+                  </div>
 
-              <!-- Item 3 (Indented further) -->
-              <div class="outline-item" data-level="3">
-                <span class="outline-item__level">3</span>
-                <span class="outline-item__text">MarkdownOnIt</span>
-              </div>
+                  <div class="inspector-tablist" role="tablist" aria-label="Audit sections">
+                    <button type="button" role="tab" id="demo-tab-headings" aria-controls="demo-panel-headings"
+                      aria-selected="true" tabindex="0" class="inspector-tab" data-tab="headings">
+                      Headings <span class="inspector-tab__count">1</span>
+                    </button>
+                    <button type="button" role="tab" id="demo-tab-contrast" aria-controls="demo-panel-contrast"
+                      aria-selected="false" tabindex="-1" class="inspector-tab" data-tab="contrast">
+                      Contrast <span class="inspector-tab__count">1</span>
+                    </button>
+                    <button type="button" role="tab" id="demo-tab-images" aria-controls="demo-panel-images"
+                      aria-selected="false" tabindex="-1" class="inspector-tab" data-tab="images">
+                      Images <span class="inspector-tab__count">2</span>
+                    </button>
+                    <button type="button" role="tab" id="demo-tab-forms" aria-controls="demo-panel-forms"
+                      aria-selected="false" tabindex="-1" class="inspector-tab" data-tab="forms">
+                      Forms <span class="inspector-tab__count">3</span>
+                    </button>
+                    <button type="button" role="tab" id="demo-tab-aria" aria-controls="demo-panel-aria"
+                      aria-selected="false" tabindex="-1" class="inspector-tab" data-tab="aria">
+                      ARIA <span class="inspector-tab__count">2</span>
+                    </button>
+                    <button type="button" role="tab" id="demo-tab-automated" aria-controls="demo-panel-automated"
+                      aria-selected="false" tabindex="-1" class="inspector-tab" data-tab="automated">
+                      Automated audit <span class="inspector-tab__count">3</span>
+                    </button>
+                  </div>
+                </div>
 
-              <div class="outline-item" data-level="3">
-                <span class="outline-item__level">3</span>
-                <span class="outline-item__text">Ghost Tabber</span>
-              </div>
+                <p class="inspector-panel__status" id="demo-status" role="status" aria-live="polite"></p>
+                <p class="inspector-panel__coverage" id="demo-coverage">
+                  Top document only; embedded frames and shadow-root content are not scanned.
+                </p>
 
-              <div class="outline-item" data-level="3">
-                <span class="outline-item__level">3</span>
-                <span class="outline-item__text">Tab Board</span>
-              </div>
+                <div class="inspector-panel__body">
+                  <!-- Tab 1: Headings -->
+                  <div role="tabpanel" id="demo-panel-headings" aria-labelledby="demo-tab-headings" tabindex="0"
+                    class="inspector-tabpanel">
+                    <div class="inspector-stats">
+                      <span class="stat-chip">3 headings</span>
+                      <span class="stat-chip">1 finding</span>
+                      <span class="stat-chip">1 × h1</span>
+                      <span class="stat-chip">1 × h2</span>
+                      <span class="stat-chip">1 × h3</span>
+                    </div>
+                    <p class="inspector-summary">0 violations · 0 warnings · 1 needs manual review</p>
 
-              <div class="outline-item" data-level="3">
-                <span class="outline-item__level">3</span>
-                <span class="outline-item__text">Note Flow</span>
-              </div>
+                    <ul class="inspector-list">
+                      <li>
+                        <button type="button" class="finding-card" data-highlight-target="heading-h1">
+                          <span class="level-tag level-tag--1">1</span>
+                          <span class="finding-card__text">Quarterly Accessibility Review</span>
+                        </button>
+                      </li>
+                      <li class="indent-2">
+                        <button type="button" class="finding-card finding-card--active"
+                          data-highlight-target="heading-h3-skip">
+                          <span class="level-tag level-tag--3">3</span>
+                          <span class="finding-card__text">Release highlights</span>
+                        </button>
+                        <div class="finding-note">
+                          <strong>Manual review</strong> <span>WCAG 1.3.1</span> — Skips from h1 to h3
+                        </div>
+                      </li>
+                      <li class="indent-1">
+                        <button type="button" class="finding-card" data-highlight-target="heading-h2-sub">
+                          <span class="level-tag level-tag--2">2</span>
+                          <span class="finding-card__text">Subscribe to audit summaries</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
 
-              <div class="outline-item" data-level="3">
-                <span class="outline-item__level">3</span>
-                <span class="outline-item__text">Snippet Panel</span>
-              </div>
+                  <!-- Tab 2: Contrast -->
+                  <div role="tabpanel" id="demo-panel-contrast" aria-labelledby="demo-tab-contrast" tabindex="0"
+                    class="inspector-tabpanel" hidden>
+                    <p class="inspector-notice">
+                      1 text element needs manual review: complex backgrounds, decorative layers, or offscreen text
+                      could not be measured reliably.
+                    </p>
+                    <div class="inspector-stats">
+                      <span class="stat-chip stat-chip--error">1 failing element</span>
+                      <span class="stat-chip">14 checked</span>
+                    </div>
 
-              <!-- Item 4 (Back to level 2) -->
-              <div class="outline-item" data-level="2">
-                <span class="outline-item__level">2</span>
-                <span class="outline-item__text">Experiments with ambition. Unbothered by scale.</span>
-              </div>
+                    <ul class="inspector-list">
+                      <li>
+                        <button type="button" class="finding-card finding-card--stack"
+                          data-highlight-target="contrast-meta">
+                          <span class="finding-card__text">Updated November 2026 · Draft prepared for engineering
+                            sign-off</span>
+                          <span class="contrast-row">
+                            <span class="contrast-swatches">
+                              <span class="swatch" style="background:#96938B" title="Foreground #96938B"></span>
+                              <span class="contrast-on">on</span>
+                              <span class="swatch" style="background:#FFFFFF" title="Background #FFFFFF"></span>
+                            </span>
+                            <span class="contrast-ratio">
+                              <strong class="ratio-bad">3.08:1</strong>
+                              <span>needs 4.5:1</span>
+                            </span>
+                          </span>
+                          <span class="finding-card__sub">Normal text · 13px / 400 · p</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
 
-              <div class="outline-item" data-level="3">
-                <span class="outline-item__level">3</span>
-                <span class="outline-item__text">Musi-k</span>
-              </div>
+                  <!-- Tab 3: Images -->
+                  <div role="tabpanel" id="demo-panel-images" aria-labelledby="demo-tab-images" tabindex="0"
+                    class="inspector-tabpanel" hidden>
+                    <p class="inspector-summary">1 violation · 0 warnings · 1 needs manual review</p>
+                    <div class="inspector-stats">
+                      <span class="stat-chip">2 images</span>
+                      <span class="stat-chip">1 content</span>
+                      <span class="stat-chip stat-chip--error">1 missing alt</span>
+                    </div>
 
-              <div class="outline-item" data-level="3">
-                <span class="outline-item__level">3</span>
-                <span class="outline-item__text">Common Front</span>
-              </div>
+                    <ul class="inspector-list">
+                      <li>
+                        <button type="button" class="finding-card finding-card--stack finding-card--violation"
+                          data-highlight-target="img-missing">
+                          <span class="finding-card__row">
+                            <span class="kind-tag kind-tag--error">Missing alt</span>
+                            <span class="finding-card__text">metrics-q4.png</span>
+                          </span>
+                          <span class="finding-card__sub">metrics-q4.png · 640×360px</span>
+                        </button>
+                        <div class="finding-note finding-note--violation">
+                          <strong>Violation</strong> <span>WCAG 1.1.1</span> — Image has no text alternative
+                        </div>
+                      </li>
+                      <li>
+                        <button type="button" class="finding-card finding-card--stack"
+                          data-highlight-target="img-generic">
+                          <span class="finding-card__row">
+                            <span class="kind-tag kind-tag--teal">Content image</span>
+                            <span class="finding-card__text">photo</span>
+                          </span>
+                          <span class="finding-card__sub">team-photo.jpg · 420×420px</span>
+                        </button>
+                        <div class="finding-note">
+                          <strong>Manual review</strong> <span>WCAG 1.1.1</span> — "photo" may be too generic
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Tab 4: Forms -->
+                  <div role="tabpanel" id="demo-panel-forms" aria-labelledby="demo-tab-forms" tabindex="0"
+                    class="inspector-tabpanel" hidden>
+                    <p class="inspector-summary">2 violations · 0 warnings · 1 needs manual review</p>
+                    <div class="inspector-stats">
+                      <span class="stat-chip">3 findings</span>
+                      <span class="stat-chip">1 unlabeled field</span>
+                      <span class="stat-chip">1 unlabeled button</span>
+                    </div>
+
+                    <ul class="inspector-list">
+                      <li>
+                        <button type="button" class="finding-card finding-card--violation"
+                          data-highlight-target="form-email">
+                          <span class="kind-tag">Field</span>
+                          <span class="finding-card__text">you@company.com</span>
+                          <span class="finding-card__meta">email</span>
+                        </button>
+                        <div class="finding-note finding-note--violation">
+                          <strong>Violation</strong> <span>WCAG 3.3.2</span> — Placeholder is the only label
+                        </div>
+                        <div class="finding-note">
+                          <strong>Manual review</strong> <span>WCAG 1.3.5</span> — Possible personal-data field without
+                          autocomplete
+                        </div>
+                      </li>
+                      <li>
+                        <button type="button" class="finding-card finding-card--violation"
+                          data-highlight-target="form-icon-btn">
+                          <span class="kind-tag">Button</span>
+                          <span class="finding-card__text">(empty button)</span>
+                        </button>
+                        <div class="finding-note finding-note--violation">
+                          <strong>Violation</strong> <span>WCAG 4.1.2</span> — Button has no accessible name
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Tab 5: ARIA -->
+                  <div role="tabpanel" id="demo-panel-aria" aria-labelledby="demo-tab-aria" tabindex="0"
+                    class="inspector-tabpanel" hidden>
+                    <p class="inspector-summary">1 violation · 1 warning · 0 need manual review</p>
+                    <div class="inspector-stats">
+                      <span class="stat-chip">2 elements with role</span>
+                      <span class="stat-chip">1 with aria-*</span>
+                      <span class="stat-chip stat-chip--error">2 findings</span>
+                    </div>
+
+                    <ul class="inspector-list">
+                      <li>
+                        <button type="button" class="finding-card finding-card--violation"
+                          data-highlight-target="aria-broken">
+                          <span class="kind-tag kind-tag--teal">button</span>
+                          <span class="finding-card__code">div</span>
+                          <span class="finding-card__meta">1 finding</span>
+                        </button>
+                        <div class="finding-note finding-note--violation">
+                          <strong>Violation</strong> <span>WCAG 4.1.2</span> — aria-describedby points to missing id
+                          "tip-missing"
+                        </div>
+                      </li>
+                      <li>
+                        <button type="button" class="finding-card" data-highlight-target="aria-redundant">
+                          <span class="kind-tag kind-tag--teal">button</span>
+                          <span class="finding-card__code">button</span>
+                          <span class="finding-card__meta">1 finding</span>
+                        </button>
+                        <div class="finding-note">
+                          <strong>Warning</strong> — role="button" repeats the native role
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Tab 6: Automated audit -->
+                  <div role="tabpanel" id="demo-panel-automated" aria-labelledby="demo-tab-automated" tabindex="0"
+                    class="inspector-tabpanel" hidden>
+                    <p class="inspector-summary">
+                      axe-core 4.14.1 · Local run · 1 violation · 1 warning · 1 needs manual review
+                    </p>
+                    <p class="inspector-notice">
+                      Counts are rule findings, not element totals. 38 rules had passing results; 42 were not
+                      applicable.
+                    </p>
+
+                    <label class="automated-filter" for="demo-outcome-filter">
+                      <span>Show findings</span>
+                      <select id="demo-outcome-filter">
+                        <option value="all">All findings</option>
+                        <option value="violation">Violations</option>
+                        <option value="warning">Best-practice warnings</option>
+                        <option value="manual-review">Manual review</option>
+                      </select>
+                    </label>
+
+                    <ul class="automated-list" id="demo-automated-list">
+                      <li class="automated-rule" data-outcome="violation">
+                        <div class="automated-rule__top">
+                          <strong>Images must have alternative text</strong>
+                          <span class="automated-rule__meta">Violation · Impact: critical · WCAG 1.1.1</span>
+                        </div>
+                        <code class="automated-rule__selector">article.demo-doc &gt; img.metrics-q4</code>
+                        <div class="automated-rule__actions">
+                          <button type="button" class="mini-btn" data-highlight-target="img-missing">
+                            Highlight element 1
+                          </button>
+                        </div>
+                        <details class="automated-details">
+                          <summary>Element details and suggested fix</summary>
+                          <pre><code>&lt;img src="metrics-q4.png" class="metrics-q4"&gt;</code></pre>
+                          <p>Add an informative alt attribute, or alt="" if purely decorative.</p>
+                        </details>
+                      </li>
+
+                      <li class="automated-rule" data-outcome="warning">
+                        <div class="automated-rule__top">
+                          <strong>Heading levels should only increase by one</strong>
+                          <span class="automated-rule__meta">Best-practice warning · Impact: moderate</span>
+                        </div>
+                        <code class="automated-rule__selector">article.demo-doc &gt; h3</code>
+                        <div class="automated-rule__actions">
+                          <button type="button" class="mini-btn" data-highlight-target="heading-h3-skip">
+                            Highlight element 1
+                          </button>
+                        </div>
+                        <details class="automated-details">
+                          <summary>Element details and suggested fix</summary>
+                          <pre><code>&lt;h3&gt;Release highlights&lt;/h3&gt;</code></pre>
+                          <p>Ensure heading order does not skip from h1 directly to h3.</p>
+                        </details>
+                      </li>
+
+                      <li class="automated-rule" data-outcome="manual-review">
+                        <div class="automated-rule__top">
+                          <strong>Elements must meet minimum color contrast ratio</strong>
+                          <span class="automated-rule__meta">Manual review · Impact: serious · WCAG 1.4.3</span>
+                        </div>
+                        <code class="automated-rule__selector">article.demo-doc &gt; p.draft-meta</code>
+                        <div class="automated-rule__actions">
+                          <button type="button" class="mini-btn" data-highlight-target="contrast-meta">
+                            Highlight element 1
+                          </button>
+                        </div>
+                        <details class="automated-details">
+                          <summary>Element details and suggested fix</summary>
+                          <pre><code>&lt;p class="draft-meta"&gt;Updated November 2026...&lt;/p&gt;</code></pre>
+                          <p>Verify contrast manually where layered backgrounds or custom paint apply.</p>
+                        </details>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </aside>
             </div>
           </div>
         </div>
-
-        <!-- Decorative elements behind mockup -->
-        <div class="hero__glow" aria-hidden="true"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Comprehensive Checks Section -->
-  <section id="features" class="features">
-    <div class="layout-page">
-      <div class="section-header u-text-center">
-        <h2 class="section-header__title">Targeted WCAG 2.1 AA Checks</h2>
-        <p class="section-header__lead">Each check gets its own tab in the side panel. Click any result to instantly
-          scroll to and highlight the element on the page with a teal outline.</p>
-      </div>
-
-      <div class="features__grid layout-grid">
-        <!-- Headings Feature -->
-        <div class="feature-card">
-          <div class="feature-card__icon">
-            <i data-lucide="heading" class="icon icon--lg"></i>
-          </div>
-          <h3 class="feature-card__title">Document Structure</h3>
-          <p class="feature-card__desc">Lists every visible heading in document order, indented to show structure with
-            summary badges.</p>
-          <ul class="check-list layout-stack">
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Flags empty headings (WCAG 2.4.6)</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Detects skipped levels (e.g. h2 → h4)</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Warns on multiple h1s (WCAG 1.3.1)</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Finds image-only text headings</span>
-            </li>
-          </ul>
+    <!-- Six Checks Asymmetric Bento Section -->
+    <section id="checks" class="section checks-section" aria-labelledby="checks-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="checks-heading" class="display-h2">Six checks, built for how audits actually work.</h2>
+          <p class="section-lead">
+            Combine a full local axe-core WCAG 2.0–2.2 A/AA pass with five focused inspection tabs.
+            Every check keeps its own results, cites exact criteria, and highlights live targets on the page.
+          </p>
         </div>
 
-        <!-- Contrast Feature -->
-        <div class="feature-card">
-          <div class="feature-card__icon">
-            <i data-lucide="contrast" class="icon icon--lg"></i>
-          </div>
-          <h3 class="feature-card__title">Color Contrast</h3>
-          <p class="feature-card__desc">Scans all visible text and lists elements failing WCAG 2.1 AA, sorted
-            worst-first.</p>
-          <ul class="check-list layout-stack">
-            <li class="check-list__item">
-              <i data-lucide="check-circle-2" class="icon icon--sm check-list__icon" data-tone="success"></i>
-              <span>Calculates 4.5:1 for normal text</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="check-circle-2" class="icon icon--sm check-list__icon" data-tone="success"></i>
-              <span>Adjusts to 3:1 for large text (18pt/14pt bold)</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="info" class="icon icon--sm check-list__icon" data-tone="info"></i>
-              <span>Shows computed foreground/background colors</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="info" class="icon icon--sm check-list__icon" data-tone="info"></i>
-              <span>Displays actual vs required ratio</span>
-            </li>
-          </ul>
-        </div>
+        <div class="bento-grid">
+          <!-- Row 1: Wide (Automated Audit) + Narrow (Headings) -->
+          <article class="bento-card bento-card--wide">
+            <div class="bento-card__copy">
+              <h3 class="bento-card__title">Automated audit with local axe-core</h3>
+              <p class="bento-card__desc">
+                Run enabled WCAG 2.0, 2.1, and 2.2 A/AA and best-practice rules directly in your browser—including
+                open shadow roots—with axe-core bundled locally. Experimental and deprecated rules stay off by
+                default, and incomplete engine checks remain marked for manual review rather than guessing pass or
+                fail.
+              </p>
+              <ul class="feature-points">
+                <li>Groups findings by rule with impact severity, WCAG criteria, and rule guidance links</li>
+                <li>Filter by violation, best-practice warning, or manual review without losing context</li>
+                <li>Inspect CSS selectors, safely escaped HTML snippets, expandable remediation steps, and live
+                  highlight buttons</li>
+                <li>Reports rule findings separately from passed and inapplicable rule counts</li>
+              </ul>
+            </div>
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="mini-card">
+                <div class="mini-card__header">
+                  <span>axe-core 4.14.1 · Top document &amp; open shadow roots</span>
+                  <span class="mini-card__tag">Local run</span>
+                </div>
+                <div class="mini-rule mini-rule--violation">
+                  <div class="mini-rule__title">Form elements must have labels</div>
+                  <div class="mini-rule__meta">Violation · Critical · WCAG 4.1.2 · 2 affected elements</div>
+                  <div class="mini-rule__code">&lt;input type="email" placeholder="Work email"&gt;</div>
+                </div>
+                <div class="mini-rule">
+                  <div class="mini-rule__title">Element contrast requires verification</div>
+                  <div class="mini-rule__meta">Manual review · Serious · WCAG 1.4.3 · 1 affected element</div>
+                </div>
+              </div>
+            </div>
+          </article>
 
-        <!-- Images Feature -->
-        <div class="feature-card">
-          <div class="feature-card__icon">
-            <i data-lucide="image-off" class="icon icon--lg"></i>
-          </div>
-          <h3 class="feature-card__title">Image Alt Text</h3>
-          <p class="feature-card__desc">Lists visible `&lt;img&gt;` tags, classifying them as meaningful, decorative, or
-            missing alt.</p>
-          <ul class="check-list layout-stack">
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Missing alt attributes (WCAG 1.1.1)</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Alt text repeating file names</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Generic alt text ("image", "photo")</span>
-            </li>
-            <li class="check-list__item">
-              <i data-lucide="alert-triangle" class="icon icon--sm check-list__icon" data-tone="warn"></i>
-              <span>Extremely long alt text (&gt;150 chars)</span>
-            </li>
-          </ul>
+          <article class="bento-card bento-card--narrow">
+            <div class="bento-card__copy">
+              <h3 class="bento-card__title">Headings</h3>
+              <p class="bento-card__desc">
+                Maps every visible heading in document order with level chips, nested indentation, and computed
+                accessible names.
+              </p>
+              <ul class="feature-points">
+                <li>Empty headings (WCAG 2.4.6 violation)</li>
+                <li>Skipped levels such as h2 to h4 (WCAG 1.3.1 manual review)</li>
+                <li>Multiple h1 elements on a page (best-practice warning)</li>
+                <li>Headings named only by image alternatives (manual review)</li>
+              </ul>
+            </div>
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="mini-outline">
+                <div class="mini-outline__row"><span class="level-tag level-tag--1">1</span><span>Documentation
+                    Home</span></div>
+                <div class="mini-outline__row mini-outline__row--indent1"><span
+                    class="level-tag level-tag--2">2</span><span>Getting Started</span></div>
+                <div class="mini-outline__row mini-outline__row--indent2 mini-outline__row--warn"><span
+                    class="level-tag level-tag--4">4</span><span>API Tokens <em>· Skips h2 → h4</em></span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2: Narrow (Contrast) + Wide (Forms) -->
+          <article class="bento-card bento-card--narrow">
+            <div class="bento-card__copy">
+              <h3 class="bento-card__title">Color contrast</h3>
+              <p class="bento-card__desc">
+                Measures visible text in the viewport against WCAG 2.1 AA thresholds (4.5:1 normal, 3:1 large text at
+                18pt or 14pt bold), sorted worst-first.
+              </p>
+              <ul class="feature-points">
+                <li>Samples the hit-test paint stack behind each text run, including positioned siblings and root
+                  layers</li>
+                <li>Composites translucent layers in front-to-back paint order</li>
+                <li>Separately counts offscreen text, gradients, images, opacity, blend modes, and decorative layers
+                  for manual review instead of false passes</li>
+              </ul>
+            </div>
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="mini-contrast">
+                <div class="mini-contrast__sample">
+                  <span class="swatch" style="background:#8C8982"></span>
+                  <span>on</span>
+                  <span class="swatch" style="background:#FFFFFF"></span>
+                  <strong class="ratio-bad">3.48:1</strong>
+                  <span class="mini-contrast__need">needs 4.5:1</span>
+                </div>
+                <div class="mini-contrast__meta">Normal text · 14px / 400 · span</div>
+                <div class="mini-contrast__note">3 gradient or offscreen elements separated for manual review</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--wide">
+            <div class="bento-card__copy">
+              <h3 class="bento-card__title">Forms</h3>
+              <p class="bento-card__desc">
+                Scans native inputs, selects, textareas, buttons, and labels using computed accessible names. Skips
+                hidden and assistive-technology-excluded controls while still auditing disabled controls for proper
+                naming.
+              </p>
+              <ul class="feature-points">
+                <li>Fields with no associated label, aria-label, aria-labelledby, or title (WCAG 4.1.2)</li>
+                <li>Fields where a placeholder is the only label (WCAG 3.3.2)</li>
+                <li>Possible personal-data fields missing autocomplete (WCAG 1.3.5 manual review)</li>
+                <li>Buttons and image buttons with no accessible name (WCAG 4.1.2 / 1.1.1)</li>
+                <li>Unassociated labels (warning) and forms lacking any submit control, including external controls
+                  (manual review)</li>
+              </ul>
+            </div>
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="mini-card">
+                <div class="mini-form-item mini-form-item--violation">
+                  <span class="kind-tag">Field</span>
+                  <strong>Billing address</strong>
+                  <span class="mini-form-item__msg">Violation WCAG 3.3.2 · Placeholder is the only label</span>
+                </div>
+                <div class="mini-form-item">
+                  <span class="kind-tag">Field</span>
+                  <strong>Email</strong>
+                  <span class="mini-form-item__msg">Manual review WCAG 1.3.5 · Missing autocomplete</span>
+                </div>
+                <div class="mini-form-item">
+                  <span class="kind-tag">Label</span>
+                  <strong>Promo code</strong>
+                  <span class="mini-form-item__msg">Warning · Not associated with a labelable control</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 3: Wide (ARIA) + Narrow (Images) -->
+          <article class="bento-card bento-card--wide">
+            <div class="bento-card__copy">
+              <h3 class="bento-card__title">ARIA validation</h3>
+              <p class="bento-card__desc">
+                Inspects every visible element using role or any aria-* attribute against the WAI-ARIA specification,
+                including keyboard focusability checks for hidden containers.
+              </p>
+              <ul class="feature-points">
+                <li>Unknown or abstract roles, with full support for space-separated fallback roles (WCAG 4.1.2)</li>
+                <li>Unknown aria-* attributes and invalid boolean, tristate, integer, number, or token values</li>
+                <li>Broken ID references across aria-labelledby, aria-describedby, aria-controls, aria-owns,
+                  aria-errormessage, aria-activedescendant, and aria-flowto</li>
+                <li>aria-hidden="true" containers that still trap tabbable keyboard stops (WCAG 4.1.2)</li>
+                <li>Redundant explicit roles already implied by native semantics, such as role="button" on &lt;button&gt;
+                  (warning)</li>
+              </ul>
+            </div>
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="mini-card">
+                <div class="mini-aria-row mini-aria-row--violation">
+                  <code>&lt;div aria-hidden="true"&gt;</code>
+                  <span>Hides a keyboard stop from assistive technology · WCAG 4.1.2</span>
+                </div>
+                <div class="mini-aria-row mini-aria-row--violation">
+                  <code>aria-controls="drawer-panel"</code>
+                  <span>Points to missing id "drawer-panel" · WCAG 4.1.2</span>
+                </div>
+                <div class="mini-aria-row">
+                  <code>&lt;nav role="navigation"&gt;</code>
+                  <span>Warning · Repeats the native implicit role</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--narrow">
+            <div class="bento-card__copy">
+              <h3 class="bento-card__title">Images</h3>
+              <p class="bento-card__desc">
+                Lists every visible &lt;img&gt; element with dimensions and computed accessible name, classifying each
+                as content, decorative, or missing alt.
+              </p>
+              <ul class="feature-points">
+                <li>Missing text alternatives (WCAG 1.1.1 violation)</li>
+                <li>Alt text that looks like or repeats a file name (manual review)</li>
+                <li>Generic alt text like "image", "photo", or "icon" (manual review)</li>
+                <li>Very long alt text over 150 characters (clarity warning, not a WCAG limit)</li>
+              </ul>
+            </div>
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="mini-images">
+                <div class="mini-image-row">
+                  <span class="kind-tag kind-tag--error">Missing alt</span>
+                  <span>chart-2026.png · 800×420px</span>
+                </div>
+                <div class="mini-image-row">
+                  <span class="kind-tag kind-tag--teal">Content image</span>
+                  <span>Quarterly revenue by region</span>
+                </div>
+                <div class="mini-image-row">
+                  <span class="kind-tag">Decorative</span>
+                  <span>(decorative) · pattern.svg</span>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Usage / How it works -->
-  <section id="how-it-works" class="how-it-works">
-    <div class="layout-page how-it-works__inner">
-      <div class="how-it-works__content">
-        <h2 class="how-it-works__title">Ephemeral, fast, and stays out of your way.</h2>
-        <p class="how-it-works__lead">
-          Designed to be a companion tool that sits alongside your work, not over it. Results are generated on the
-          fly—nothing is stored, and no data leaves the page.
-        </p>
+    <!-- Sticky Split Walkthrough (Dia-inspired Editorial Rhythm) -->
+    <section id="methodology" class="section walkthrough-section" aria-labelledby="methodology-heading">
+      <div class="container">
+        <div class="walkthrough">
+          <div class="walkthrough__rail">
+            <h2 id="methodology-heading" class="display-h2">Honest inspection, engineered for real DOMs.</h2>
+            <p class="walkthrough__lead">
+              Automated tools earn trust by being clear about what they measured, what needs human judgment,
+              and how they stay out of your page’s way.
+            </p>
 
-        <div class="steps-list layout-stack">
-          <div class="step">
-            <div class="step__number">1</div>
-            <div>
-              <h4 class="step__title">Pin &amp; Open</h4>
-              <p class="step__desc">Pin to toolbar. Click the icon to open the persistent side panel.</p>
+            <ol class="chapter-nav" aria-label="Methodology chapters">
+              <li>
+                <button type="button" class="chapter-btn is-active" data-chapter="01" aria-current="step">
+                  <span class="chapter-btn__num">01</span>
+                  <span class="chapter-btn__content">
+                    <span class="chapter-btn__title">Three explicit verdicts</span>
+                    <span class="chapter-btn__desc">Violations, warnings, and manual reviews are never blurred
+                      together—and zero findings never claims WCAG conformance.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="chapter-btn" data-chapter="02">
+                  <span class="chapter-btn__num">02</span>
+                  <span class="chapter-btn__content">
+                    <span class="chapter-btn__title">Computed names &amp; clean overlays</span>
+                    <span class="chapter-btn__desc">Resolves real accessible names and draws highlights in a separate
+                      fixed SVG overlay that respects reduced motion.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="chapter-btn" data-chapter="03">
+                  <span class="chapter-btn__num">03</span>
+                  <span class="chapter-btn__content">
+                    <span class="chapter-btn__title">Route-aware invalidation</span>
+                    <span class="chapter-btn__desc">Clears stale scans when you switch tabs or navigate, while keeping
+                      results intact across scroll-spy and anchor jumps.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="chapter-btn" data-chapter="04">
+                  <span class="chapter-btn__num">04</span>
+                  <span class="chapter-btn__content">
+                    <span class="chapter-btn__title">Transparent document scope</span>
+                    <span class="chapter-btn__desc">States exact coverage on every tab, keeps focused and axe results
+                      independent, and never silently skips hidden boundaries.</span>
+                  </span>
+                </button>
+              </li>
+            </ol>
+          </div>
+
+          <div class="walkthrough__plates">
+            <article class="plate" id="chapter-01" data-plate="01">
+              <h3 class="plate__title">01 — Interpreting results honestly</h3>
+              <p class="plate__body">
+                Every check separates objective failures from guidance and judgment calls. When browser rendering or
+                context prevents an automated verdict, A11y Inspector says so plainly.
+              </p>
+              <dl class="verdict-grid">
+                <div class="verdict-item verdict-item--violation">
+                  <dt>Violation</dt>
+                  <dd>A failure detected by an implemented automated check, linked to the relevant WCAG criterion.</dd>
+                </div>
+                <div class="verdict-item verdict-item--warning">
+                  <dt>Warning</dt>
+                  <dd>A best-practice recommendation—such as multiple h1s or redundant native roles—not an automatic
+                    WCAG failure.</dd>
+                </div>
+                <div class="verdict-item verdict-item--manual">
+                  <dt>Manual review</dt>
+                  <dd>Context, incomplete engine rules, or complex backgrounds prevent an automatic pass or fail.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="plate" id="chapter-02" data-plate="02">
+              <h3 class="plate__title">02 — Computed accessible names &amp; non-destructive highlights</h3>
+              <p class="plate__body">
+                Headings, form controls, and images compute their accessible name using
+                <code>dom-accessibility-api</code> rather than naively checking whether an attribute exists. Clicking
+                any result draws a crisp 3px teal outline in an isolated fixed SVG layer—never mutating target
+                positioning—with stable element IDs across audit tabs and rescans.
+              </p>
+              <div class="spec-strip">
+                <div class="spec-strip__item">
+                  <strong>Isolated SVG overlay</strong>
+                  <span>Tracks scroll and resize via <code>ResizeObserver</code> without touching page styles.</span>
+                </div>
+                <div class="spec-strip__item">
+                  <strong>Reduced-motion aware</strong>
+                  <span>Switches smoothly from smooth scrolling to instant jump when
+                    <code>prefers-reduced-motion: reduce</code> is set.</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="plate" id="chapter-03" data-plate="03">
+              <h3 class="plate__title">03 — Stays in sync as you browse</h3>
+              <p class="plate__body">
+                The side panel tracks the active tab, document identity, and page URL so you never inspect or
+                highlight stale results after moving to another view.
+              </p>
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Browser event</th>
+                    <th scope="col">Panel behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Active tab changes or genuine route navigation</td>
+                    <td>Invalidates previous results and prompts for a fresh scan</td>
+                  </tr>
+                  <tr>
+                    <td>Scroll-spy history updates or existing anchor fragments</td>
+                    <td>Preserves the current scan and active highlight targets</td>
+                  </tr>
+                  <tr>
+                    <td>In-page DOM updates without navigation</td>
+                    <td>Press the header refresh button to re-scan on demand</td>
+                  </tr>
+                  <tr>
+                    <td>Target element removed before clicking highlight</td>
+                    <td>Displays an inline alert without discarding other findings</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="plate" id="chapter-04" data-plate="04">
+              <h3 class="plate__title">04 — Independent tabs &amp; clear coverage boundaries</h3>
+              <p class="plate__body">
+                Focused tabs retain their own independent scan state and are never merged or deduplicated into
+                axe-core output. Coverage is displayed directly in the panel header so boundaries are always explicit.
+              </p>
+              <div class="scope-grid">
+                <div class="scope-box">
+                  <h4>Focused checks</h4>
+                  <p>Headings, Contrast, Images, Forms, and ARIA scan the top document only.</p>
+                </div>
+                <div class="scope-box">
+                  <h4>Automated audit</h4>
+                  <p>Local axe-core scans the top document plus open shadow roots.</p>
+                </div>
+                <div class="scope-box">
+                  <h4>Explicitly excluded</h4>
+                  <p>Neither mode traverses embedded iframe contents or closed shadow roots.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-First & Privacy Section (Dia-inspired Dashed Editorial Frame) -->
+    <section id="privacy" class="section privacy-section" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="privacy-frame">
+          <div class="privacy-frame__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+
+          <h2 id="privacy-heading" class="display-h2 privacy-frame__title">
+            Local by design,<br>nothing leaves the page.
+          </h2>
+
+          <dl class="privacy-specs">
+            <div class="privacy-spec">
+              <dt>axe-core engine</dt>
+              <dd>Bundled locally</dd>
+            </div>
+            <div class="privacy-spec">
+              <dt>Network during scans</dt>
+              <dd>Zero requests</dd>
+            </div>
+            <div class="privacy-spec">
+              <dt>Result storage</dt>
+              <dd>Ephemeral only</dd>
+            </div>
+            <div class="privacy-spec">
+              <dt>MV3 permissions</dt>
+              <dd>sidePanel, activeTab, scripting</dd>
+            </div>
+          </dl>
+
+          <p class="privacy-frame__body">
+            Every scan runs directly inside the page you are viewing—no remote scripts are loaded, no telemetry is
+            collected, and no scan history is written to disk. Opening a rule’s external guidance link is the only
+            time you leave the current page.
+          </p>
+
+          <div class="privacy-frame__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Modular Architecture Section -->
+    <section id="install" class="section dev-section" aria-labelledby="install-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="install-heading" class="display-h2">Build locally in under a minute.</h2>
+          <p class="section-lead">
+            Built with Manifest V3, React, TypeScript, and Vite. Load it unpacked in Chrome or Edge 114+, run the
+            Playwright test suite, or add your own custom check tab.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <div class="dev-card">
+            <h3 class="dev-card__title">Install unpacked in Chrome or Edge</h3>
+            <ol class="numbered-steps">
+              <li>
+                <strong>Build the extension bundle</strong>
+                <span>Run <code>pnpm install</code> and <code>pnpm build</code> inside <code>extension/</code>.</span>
+              </li>
+              <li>
+                <strong>Open browser extensions</strong>
+                <span>Navigate to <code>chrome://extensions</code> or <code>edge://extensions</code> and enable
+                  <strong>Developer mode</strong>.</span>
+              </li>
+              <li>
+                <strong>Load the built output</strong>
+                <span>Click <strong>Load unpacked</strong> and select the <code>extension/dist</code> folder.</span>
+              </li>
+              <li>
+                <strong>Pin and inspect</strong>
+                <span>Pin A11y Inspector to the toolbar, reload any already-open tab so the content script attaches,
+                  and click the icon to open the side panel.</span>
+              </li>
+            </ol>
+
+            <div class="command-strip">
+              <div class="command-item">
+                <code>pnpm test</code>
+                <span>Builds and runs scanner, panel, and unpacked Chromium Playwright tests</span>
+              </div>
+              <div class="command-item">
+                <code>pnpm typecheck &amp;&amp; pnpm lint</code>
+                <span>TypeScript and ESLint validation</span>
+              </div>
             </div>
           </div>
-          <div class="step">
-            <div class="step__number">2</div>
-            <div>
-              <h4 class="step__title">Scan &amp; Switch</h4>
-              <p class="step__desc">Click a tab to switch checks. Each tab retains its own independent results.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step__number">3</div>
-            <div>
-              <h4 class="step__title">Click to Highlight</h4>
-              <p class="step__desc">Click any result card to instantly scroll to and highlight that element on the live
-                page.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step__number">4</div>
-            <div>
-              <h4 class="step__title">Refresh on change</h4>
-              <p class="step__desc">Hit the refresh icon in the panel header to re-scan after DOM mutations.</p>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div class="highlight-demo">
-        <!-- Stylized Highlight Representation -->
-        <div class="highlight-demo__card">
-          <div class="skeleton skeleton--heading"></div>
-          <div class="skeleton-group layout-stack">
-            <div class="skeleton skeleton--full"></div>
-            <div class="skeleton skeleton--lg"></div>
-          </div>
+          <div class="dev-card" id="architecture">
+            <h3 class="dev-card__title">Modular architecture &amp; adding a check</h3>
+            <p class="dev-card__intro">
+              Scanners, message types, and side panel tabs stay cleanly separated so adding a new inspection tab
+              follows four predictable steps:
+            </p>
+            <ol class="numbered-steps numbered-steps--compact">
+              <li>Define result types and request/response unions in <code>src/shared/messages.ts</code>.</li>
+              <li>Add a scanner in <code>src/content/</code> using <code>ensureId</code> from
+                <code>src/content/elements.ts</code> and dispatch it in <code>src/content/index.ts</code>.</li>
+              <li>Create a tab component under <code>src/sidepanel/tabs/</code>.</li>
+              <li>Register the tab in <code>src/sidepanel/auditTabs.ts</code> and wire its branch in
+                <code>src/sidepanel/App.tsx</code>.</li>
+            </ol>
 
-          <!-- Highlighted Element -->
-          <div class="highlight-demo__target">
-            <div class="highlight-demo__ring" aria-hidden="true"></div>
-            <h3 class="highlight-demo__target-title">Highlighted Target</h3>
-          </div>
-
-          <div class="skeleton-group skeleton-group--trailing layout-stack">
-            <div class="skeleton skeleton--full"></div>
-            <div class="skeleton skeleton--md"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Architecture Section -->
-  <section id="developer" class="architecture">
-    <div class="architecture__glow" aria-hidden="true"></div>
-    <div class="layout-page architecture__inner">
-      <div class="architecture__intro">
-        <div class="architecture__pill">
-          <i data-lucide="code-2" class="icon icon--sm"></i>
-          Open Source
-        </div>
-        <h2 class="architecture__title">Deliberately modular architecture.</h2>
-        <p class="architecture__lead">
-          Built with React (Side Panel UI) and native content scripts. Adding a new check (like form labels or ARIA
-          validation) is straightforward thanks to a shared message protocol and clean separation of concerns.
-        </p>
-      </div>
-
-      <div class="architecture__grid layout-grid">
-        <div class="architecture-card">
-          <h3 class="architecture-card__title">
-            <i data-lucide="blocks" class="icon icon--md architecture-card__icon"></i>
-            How to add a check
-          </h3>
-          <ol class="architecture-card__steps layout-stack">
-            <li>Define result types in <code class="inline-code">src/shared/messages.ts</code></li>
-            <li>Create a scanner in <code class="inline-code">src/content/</code> and tag elements with <code
-                class="inline-code">data-a11y-inspector-id</code></li>
-            <li>Create a tab UI component in <code class="inline-code">src/sidepanel/tabs/</code></li>
-            <li>Register the tab in <code class="inline-code">App.tsx</code></li>
-          </ol>
-        </div>
-
-        <div class="code-panel">
-          <pre><code><span class="code-panel__comment">// Project Structure</span>
-public/
-  manifest.json <span class="code-panel__comment">// MV3 manifest</span>
+            <pre class="code-tree"><code>public/
+  manifest.json            # MV3 manifest (Chrome/Edge 114+)
+  icons/                   # 16, 48, 128px extension icons
 src/
-  background/   <span class="code-panel__comment">// Service worker</span>
-  content/      <span class="code-panel__comment">// Page scanners &amp; highlighters</span>
-  shared/       <span class="code-panel__comment">// Types &amp; protocols</span>
-  sidepanel/    <span class="code-panel__comment">// React UI shell &amp; tabs</span></code></pre>
+  background/index.ts      # Opens side panel on toolbar click
+  content/                 # scanAutomated, scanHeadings, scanContrast,
+                           # scanImages, scanForms, scanAria, highlight
+  shared/                  # findings.ts &amp; typed message protocol
+  sidepanel/               # React App shell, PanelHeader &amp; 6 tab views
+tests/                     # Scanner, contrast, panel &amp; real-extension specs</code></pre>
+          </div>
+        </div>
+
+        <!-- Notes & Limitations -->
+        <div class="limitations-box" aria-labelledby="limitations-heading">
+          <h3 id="limitations-heading" class="limitations-box__title">Scope notes &amp; known limitations</h3>
+          <ul class="limitations-list">
+            <li>Requires Chrome or Edge 114+ for the Side Panel API.</li>
+            <li>The focused Images tab lists <code>&lt;img&gt;</code> elements; Automated audit adds axe rules for
+              other non-text content.</li>
+            <li>The focused Contrast tab samples solid background layers rather than performing a pixel-level rendering
+              audit; complex layers are routed to manual review.</li>
+            <li>The focused Forms tab audits native form controls; Automated audit adds axe rules for custom widgets
+              with declared roles, though arbitrary click handlers still require manual testing.</li>
+            <li>Embedded frame contents and closed shadow roots are not traversed in either mode.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-section" aria-labelledby="closing-heading">
+      <div class="container closing-section__inner">
+        <h2 id="closing-heading" class="display-h2">Keep accessibility in view on every page.</h2>
+        <p class="closing-section__lead">
+          Fast, honest, local inspection in a browser side panel that stays out of your way.
+        </p>
+        <div class="closing-section__actions">
+          <a href="#install" class="btn btn--ink btn--lg">Get started locally</a>
+          <a href="#top" class="btn btn--surface btn--lg">Try the interactive preview</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </span>
+        <div>
+          <p class="site-footer__name">A11y Inspector</p>
+          <p class="site-footer__note">
+            Chrome &amp; Edge 114+ side panel extension. Automated checks assist auditing and do not establish WCAG
+            conformance on their own.
+          </p>
         </div>
       </div>
 
-      <div class="architecture__actions layout-cluster">
-        <a href="#" class="btn btn--light btn--md">
-          <i data-lucide="github" class="icon icon--md"></i>
-          View Source
-        </a>
-        <a href="#" class="btn btn--dark-outline btn--md">
-          Read Documentation
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="layout-page site-footer__inner">
-      <div class="site-footer__brand">
-        <i data-lucide="search" class="icon icon--md u-text-teal"></i>
-        <span class="site-footer__name">A11y Inspector</span>
-      </div>
-      <p class="site-footer__note">
-        A tool for developers. Current limitations apply (see README).
-      </p>
-      <div class="site-footer__links layout-cluster">
-        <a href="#" class="site-footer__link">GitHub</a>
-        <a href="#" class="site-footer__link">Issues</a>
-        <a href="#" class="site-footer__link">License</a>
-      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="#checks">Checks</a>
+        <a href="#methodology">How it works</a>
+        <a href="#privacy">Local first</a>
+        <a href="#install">Install</a>
+        <a href="#architecture">Architecture</a>
+      </nav>
     </div>
   </footer>
 
-  <script>
-    // Initialize Lucide icons with specific stroke width
-    lucide.createIcons({
-      attrs: {
-        'stroke-width': 1.5
-      }
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 
 </html>

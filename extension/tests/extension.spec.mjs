@@ -9,9 +9,10 @@ test('packaged extension scans and highlights through real Chrome messaging', as
     args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
   });
   try {
+    await context.addInitScript(() => { window.axe = { pageOwned: true }; });
     await context.route('https://audit-target.test/**', (route) => route.fulfill({
       contentType: 'text/html',
-      body: '<style>h1 { font-size:16px; font-weight:400; color:white; background:#ef5800; }</style><h1>Extension target</h1>',
+      body: '<style>h1 { font-size:16px; font-weight:400; color:white; background:#ef5800; }</style><h1 id="section-target">Extension target</h1><button id="unnamed"></button>',
     }));
     const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
     const tabId = await worker.evaluate(async () => {
@@ -35,6 +36,20 @@ test('packaged extension scans and highlights through real Chrome messaging', as
     expect(contrast.ok).toBe(true);
     expect(contrast.data.issues[0].background).toBe('#ef5800');
     expect(contrast.data.issues[0].id).toBe(headings.data.headings[0].id);
+    const audit = await worker.evaluate((tabId) =>
+      chrome.tabs.sendMessage(tabId, { type: 'automated' }, { frameId: 0 }), tabId);
+    expect(audit).toMatchObject({ ok: true, type: 'automated', documentId: headings.documentId });
+    const button = audit.data.findings.find((finding) => finding.ruleId === 'button-name').nodes[0];
+    expect(button.id).toEqual(expect.any(String));
+    const auditedTarget = await worker.evaluate(({ tabId, request }) =>
+      chrome.tabs.sendMessage(tabId, request, { frameId: 0 }), {
+      tabId, request: { type: 'highlight', id: button.id, documentId: audit.documentId, pageUrl: audit.pageUrl },
+    });
+    expect(auditedTarget.data.applied).toBe(true);
+    const repeated = await worker.evaluate((tabId) =>
+      chrome.tabs.sendMessage(tabId, { type: 'automated' }, { frameId: 0 }), tabId);
+    expect(repeated.ok).toBe(true);
+    expect(repeated.data.findings.find((finding) => finding.ruleId === 'button-name').nodes[0].id).toBe(button.id);
     const highlightRequest = {
       type: 'highlight', id: headings.data.headings[0].id,
       documentId: headings.documentId, pageUrl: headings.pageUrl,
@@ -53,6 +68,18 @@ test('packaged extension scans and highlights through real Chrome messaging', as
         if (message.type === 'page-changed') globalThis.routeUpdates.push(message);
       });
     });
+    await page.evaluate(() => history.replaceState({ scroll: scrollY }, '', location.href));
+    await expect(page.locator('[data-a11y-inspector-ui]')).toHaveCount(1);
+    await page.evaluate(() => history.replaceState({ scroll: scrollY }, '', '#section-target'));
+    await expect(page.locator('[data-a11y-inspector-ui]')).toHaveCount(1);
+    const afterAnchorUpdate = await worker.evaluate(({ tabId, request }) =>
+      chrome.tabs.sendMessage(tabId, request, { frameId: 0 }), { tabId, request: highlightRequest });
+    expect(afterAnchorUpdate.data.applied).toBe(true);
+    expect(await page.evaluate(() => window.axe)).toEqual({ pageOwned: true });
+    await page.evaluate(() => history.pushState(null, '', '#/another-view'));
+    await expect.poll(() => worker.evaluate(() => globalThis.routeUpdates.some((change) =>
+      change.pageUrl.endsWith('#/another-view')
+    ))).toBe(true);
     await page.evaluate(() => history.pushState(null, '', '/spa-route'));
     await expect.poll(() => worker.evaluate(() => globalThis.routeUpdates.some((change) =>
       change.pageUrl.endsWith('/spa-route')

@@ -1,6 +1,6 @@
 # A11y Inspector
 
-A Chrome/Edge side panel extension for auditing page accessibility against WCAG 2.1 AA — built for developers and auditors who want fast, in-page feedback while they work.
+A Chrome/Edge side panel extension with local axe-core WCAG 2.0–2.2 A/AA checks and focused accessibility inspection tools for developers and auditors.
 
 Click the toolbar icon and the extension opens as a browser side panel that stays open while you browse. Each check gets its own tab, and clicking any result scrolls the page to that element and highlights it with a teal outline.
 
@@ -10,11 +10,19 @@ Click the toolbar icon and the extension opens as a browser side panel that stay
 - **Warning**: a best-practice recommendation, not an automatic WCAG failure.
 - **Manual review**: context or browser rendering prevents an automatic verdict.
 
-No-findings messages do not establish WCAG conformance. Scans cover the top document only, not embedded frames or shadow-root contents. Results are invalidated when the active browser tab changes or its page navigates; re-scan the desired audit section. Page content changes without navigation still require a re-scan.
+No-findings messages do not establish WCAG conformance. Focused scans cover the top document only. The Automated audit also includes open shadow roots; neither mode traverses embedded frame contents or closed shadow roots. Results are invalidated when the active browser tab changes or the page genuinely navigates. Scroll-related history updates and existing anchor fragments preserve the current scan. Page content changes without navigation still require a re-scan.
 
 Headings, form controls, and images use computed accessible names rather than checking only for the existence of naming attributes. Highlight targets stay stable across audit sections and rescans. Highlighting uses a separate overlay without changing target positioning and respects reduced-motion preferences.
 
 ## Checks
+
+### Automated audit
+
+Open **Automated audit** and press **Run automated audit**. Axe-core is bundled locally; no remote script is loaded, no additional permissions are requested, and running the audit makes no network requests. Opening a guidance link separately visits the help website.
+
+The audit runs enabled WCAG 2.0/2.1/2.2 A/AA and best-practice rules, excluding experimental/deprecated rules that are disabled by default. Findings are grouped by rule and can be filtered by violation, best-practice warning, or manual review. Each group includes impact, applicable WCAG criteria, rule guidance, element selectors, safely displayed HTML snippets, remediation details, and highlight buttons where a live target is available. Incomplete engine results remain manual review rather than passing or failing.
+
+Summary counts describe rule findings, not total affected elements. A rule can have both passing and failing results on different elements. Focused tabs retain their own independent results; their findings are not merged or deduplicated with axe results.
 
 ### Headings
 
@@ -80,6 +88,8 @@ Reload a tab that was already open before installing so the content script is in
 - Click a tab to switch between checks; each tab keeps its own results.
 - Click the refresh icon to re-scan the current page (useful after the page changes).
 - Click any result card to scroll to and highlight that element on the page.
+- Highlight failures show an error without discarding the other results.
+- In Automated audit, use the run button, outcome filter, element highlight buttons, and expandable remediation details.
 - Results are ephemeral — nothing is stored and no data leaves the page.
 
 ## Adding a new check
@@ -104,9 +114,10 @@ src/sidepanel/              React UI: App shell, tab components, panel header
 
 ## Notes and limitations
 
-- Only `<img>` tags are checked for now — background images, inline SVGs, and `<picture>`/`<source>` variants are not yet covered.
-- Contrast checking is a sampled solid-color check, not a pixel-level rendering audit. Complex or uncertain backgrounds require manual review; small background details between sample points may not be detected.
-- Form scanning covers native elements; custom widget components (divs with click handlers) are not detected.
+- The focused Images tab lists `<img>` elements; axe adds its own non-text-content rules in Automated audit.
+- The focused Contrast tab uses sampled solid colors, not a pixel-level rendering audit. Complex or uncertain backgrounds require manual review; small background details between sample points may not be detected.
+- The focused Forms tab covers native controls. Automated audit adds axe rules for custom widgets with declared roles, but cannot infer arbitrary click-handler behavior.
+- The locally bundled axe engine increases content-script size; Vite may report its standard large-chunk warning.
 - Requires Chrome/Edge 114+ for the side panel API.
 
 ## Development
@@ -116,4 +127,4 @@ src/sidepanel/              React UI: App shell, tab components, panel header
 - `pnpm build` — production build to `dist/`
 - `pnpm typecheck` / `pnpm lint` — TypeScript and ESLint checks
 
-Panel race/error tests use a test-only Chrome API fixture to control response timing. The unpacked-extension test additionally exercises the real service worker, manifest injection, Chrome messaging, highlighting, and rejection of stale document/URL targets.
+Panel race/error tests use a test-only Chrome API fixture to control response timing. Real-engine fixtures exercise violations, warnings, incomplete results, open shadow roots, scope exclusions, concurrency, and network-free scanning. The unpacked-extension test additionally exercises the real service worker, manifest injection, asynchronous Chrome messaging, repeat audits, highlighting, scroll-only history updates, and rejection of stale document/route targets.

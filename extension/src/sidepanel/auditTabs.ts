@@ -14,4 +14,5 @@ export const TABS: TabDef[] = [
   { id: 'images', label: 'Images', icon: 'M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6' },
   { id: 'forms', label: 'Forms', icon: 'M4 6h16M4 12h16M4 18h10' },
   { id: 'aria', label: 'ARIA', icon: 'M7 4h10M12 4v16M9 20h6' },
+  { id: 'automated', label: 'Automated audit', icon: 'M9 12l2 2 4-4M5 3h14v18H5z' },
 ];

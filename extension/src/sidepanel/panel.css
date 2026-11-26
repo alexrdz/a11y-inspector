@@ -45,6 +45,98 @@
   color: #b91c1c;
 }
 
+.automated-audit {
+  padding: var(--panel-space);
+  font-size: var(--contrast-text-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.automated-audit > * + *,
+.automated-audit__rule > * + *,
+.automated-audit__node > * + * {
+  margin-block-start: var(--contrast-space);
+}
+
+.automated-audit__heading {
+  font-size: var(--contrast-text-body);
+  font-weight: 700;
+}
+
+.automated-audit__rule-heading {
+  font-size: var(--contrast-text-body);
+  font-weight: 600;
+}
+
+.automated-audit__meta {
+  font-size: var(--contrast-text-small);
+  color: #475569;
+}
+
+.automated-audit__button,
+.automated-audit select {
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+  padding: var(--panel-space-small) var(--contrast-space);
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+}
+
+.automated-audit__button:hover {
+  background: #f1f5f9;
+}
+
+.automated-audit__filter {
+  display: grid;
+  gap: var(--panel-space-small);
+}
+
+.automated-audit__rules,
+.automated-audit__nodes {
+  display: grid;
+  gap: var(--panel-space);
+  padding: 0;
+  list-style: none;
+}
+
+.automated-audit__rule {
+  border: 1px solid #cbd5e1;
+  border-inline-start-width: 0.25rem;
+  border-radius: 0.375rem;
+  padding: var(--contrast-space);
+}
+
+.automated-audit__rule[data-outcome='violation'] {
+  border-inline-start-color: #b91c1c;
+}
+
+.automated-audit__node {
+  border-block-start: 1px solid #cbd5e1;
+  padding-block-start: var(--contrast-space);
+}
+
+.automated-audit a {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+.automated-audit summary {
+  cursor: pointer;
+}
+
+.automated-audit pre {
+  margin-block: var(--contrast-space);
+  padding: var(--contrast-space);
+  overflow-x: auto;
+  background: #f1f5f9;
+  white-space: pre-wrap;
+}
+
+.automated-audit__fix {
+  white-space: pre-line;
+}
+
 .finding-list {
   display: grid;
   gap: var(--contrast-space);

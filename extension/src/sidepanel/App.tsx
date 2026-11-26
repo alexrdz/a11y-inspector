@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   AriaScanResult, ContrastScanResult, FormScanResult, HeadingScanResult,
-  ImageScanResult, PageIdentity, ScanResponse,
+  AutomatedScanResult, ImageScanResult, PageIdentity, ScanResponse,
 } from '@/shared/messages';
 import { HeadingsTab } from './tabs/HeadingsTab';
 import { ContrastTab } from './tabs/ContrastTab';
 import { ImagesTab } from './tabs/ImagesTab';
 import { FormsTab } from './tabs/FormsTab';
 import { AriaTab } from './tabs/AriaTab';
+import { AutomatedTab } from './tabs/AutomatedTab';
 import { PanelHeader } from './components/PanelHeader';
 import { TABS } from './auditTabs';
 import type { TabId } from './auditTabs';
@@ -18,6 +19,7 @@ interface Results {
   images?: ImageScanResult;
   forms?: FormScanResult;
   aria?: AriaScanResult;
+  automated?: AutomatedScanResult;
 }
 
 interface PageResults extends PageIdentity {
@@ -38,6 +40,7 @@ export default function App() {
   const generation = useRef(0);
   const sourceTab = useRef<number>();
   const sourceWindow = useRef<number>();
+  const sourceUrl = useRef<string>();
 
   const invalidate = useCallback(() => {
     generation.current += 1;
@@ -66,6 +69,7 @@ export default function App() {
       if (response.type !== type || !response.documentId || !response.pageUrl) {
         throw new Error('The page returned an unexpected scan response. Reload the page and try again.');
       }
+      sourceUrl.current = response.pageUrl;
       setPageResults((previous) => ({
         tabId,
         documentId: response.documentId,
@@ -107,9 +111,9 @@ export default function App() {
       if (response.type !== 'highlight' || !response.data.applied) {
         throw new Error('This element is no longer available. Re-scan the page.');
       }
+      setError(null);
     } catch (err) {
       if (request === generation.current) {
-        invalidate();
         setError(err instanceof Error ? err.message : 'Could not highlight this element.');
       }
     }
@@ -117,13 +121,17 @@ export default function App() {
 
   useEffect(() => {
     const onActivated = (info: chrome.tabs.OnActivatedInfo) => {
+      if (info.tabId === sourceTab.current) return;
       if (sourceWindow.current === undefined || info.windowId === sourceWindow.current) {
         sourceTab.current = info.tabId;
         invalidate();
       }
     };
     const onUpdated = (tabId: number, change: chrome.tabs.OnUpdatedInfo) => {
-      if (tabId === sourceTab.current && (change.status === 'loading' || change.url !== undefined)) invalidate();
+      if (tabId !== sourceTab.current) return;
+      const routeChanged = change.url !== undefined && sourceUrl.current !== undefined &&
+        change.url.split('#', 1)[0] !== sourceUrl.current.split('#', 1)[0];
+      if (change.status === 'loading' || routeChanged) invalidate();
     };
     const onRemoved = (tabId: number) => {
       if (tabId === sourceTab.current) invalidate();
@@ -159,6 +167,8 @@ export default function App() {
     if (tab === 'images' && results.images) return <ImagesTab result={results.images} onHighlight={highlight} />;
     if (tab === 'forms' && results.forms) return <FormsTab result={results.forms} onHighlight={highlight} />;
     if (tab === 'aria' && results.aria) return <AriaTab result={results.aria} onHighlight={highlight} />;
+    if (tab === 'automated') return <AutomatedTab result={results.automated} onHighlight={highlight}
+      onRun={() => void runScan('automated')} />;
     return <p className="panel-notice">No current scan. Press the re-scan button to check this page.</p>;
   };
 
@@ -167,7 +177,11 @@ export default function App() {
       <PanelHeader tabs={TABS} activeTab={activeTab} onChange={setActiveTab}
         issueCountFor={issueCountFor} onRefresh={() => void runScan(activeTab)} loading={loading} />
       <p className="panel-status" role="status" aria-live="polite" aria-atomic="true">{status}</p>
-      <p className="panel-coverage">Top document only; embedded frames and shadow-root content are not scanned.</p>
+      <p className="panel-coverage">
+        {activeTab === 'automated'
+          ? 'Automated audit: top document and open shadow roots. Frame contents and closed shadow roots are not scanned.'
+          : 'Top document only; embedded frames and shadow-root content are not scanned.'}
+      </p>
       <main className="flex-1 overflow-y-auto">
         {error && <p className="panel-error" role="alert">{error}</p>}
         {TABS.map((tab) => (

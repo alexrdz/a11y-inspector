@@ -1,5 +1,32 @@
 import type { Finding, FindingCounts } from './findings';
 
+export interface AutomatedNode {
+  id: string | null;
+  selector: string;
+  html: string;
+  summary: string;
+}
+
+export interface AutomatedFinding extends Finding {
+  ruleId: string;
+  help: string;
+  helpUrl: string;
+  impact: 'minor' | 'moderate' | 'serious' | 'critical' | null;
+  tags: string[];
+  nodes: AutomatedNode[];
+  error?: string;
+}
+
+export interface AutomatedScanResult {
+  engineVersion: string;
+  scannedAt: string;
+  findings: AutomatedFinding[];
+  summary: FindingCounts & {
+    passedRuleCount: number;
+    inapplicableRuleCount: number;
+  };
+}
+
 export type HeadingIssueType =
   | 'empty'
   | 'skipped-level'
@@ -145,11 +172,13 @@ export type ScanResponse = (
   | { ok: true; type: 'images'; data: ImageScanResult }
   | { ok: true; type: 'forms'; data: FormScanResult }
   | { ok: true; type: 'aria'; data: AriaScanResult }
+  | { ok: true; type: 'automated'; data: AutomatedScanResult }
   | { ok: true; type: 'highlight'; data: { applied: boolean } }
 ) & PageIdentity | { ok: false; error: string };
 
 export interface PageIdentity {
   documentId: string;
+  // preserve this route identity across scroll-only anchor updates.
   pageUrl: string;
 }
 
@@ -158,7 +187,7 @@ export interface PageChangedEvent extends PageIdentity {
 }
 
 export interface ScanRequest {
-  type: 'headings' | 'contrast' | 'images' | 'forms' | 'aria';
+  type: 'headings' | 'contrast' | 'images' | 'forms' | 'aria' | 'automated';
 }
 
 export interface HighlightRequest extends PageIdentity {
