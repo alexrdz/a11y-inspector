@@ -1,0 +1,10 @@
+{
+  "name": "a11y-inspector",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "."
+  },
+  "observability": {
+    "enabled": true
+  }
+}
